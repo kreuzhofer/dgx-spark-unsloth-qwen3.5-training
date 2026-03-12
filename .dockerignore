@@ -1,0 +1,13 @@
+.git
+.venv
+__pycache__
+*.pyc
+model/
+outputs/
+wandb/
+unsloth_compiled_cache/
+*.egg-info
+build/
+dist/
+wheels/
+.claude/

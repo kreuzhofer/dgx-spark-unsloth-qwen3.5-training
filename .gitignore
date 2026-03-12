@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Training artifacts
+model/
+outputs/
+wandb/
+unsloth_compiled_cache/
+*.pt
+*.bin
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code
+.claude/
