@@ -4,9 +4,20 @@ Requires the _EagerSafeOpen workaround below for DGX Spark's unified memory
 architecture.  See README.md for a full explanation of why this is necessary.
 """
 
+import os
+
+# ---------------------------------------------------------------------------
+# Workaround 0: Force single-process mode
+# ---------------------------------------------------------------------------
+# The NVIDIA base image may set WORLD_SIZE / RANK / LOCAL_RANK env vars that
+# cause accelerate to detect a distributed environment.  The Trainer then
+# refuses to run with device_map='auto'.  Remove them so accelerate falls
+# back to single-process (non-distributed) mode.
+for _var in ("WORLD_SIZE", "RANK", "LOCAL_RANK", "MASTER_ADDR", "MASTER_PORT"):
+    os.environ.pop(_var, None)
+
 import argparse
 import gc
-import os
 from datasets import load_dataset
 from unsloth import FastModel
 from unsloth.chat_templates import standardize_sharegpt, get_chat_template

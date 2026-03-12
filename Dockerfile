@@ -27,6 +27,9 @@ RUN uv sync --extra gpu
 # (v5.3.0.dev0 breaks unsloth due to auto_docstring changes).
 RUN uv pip install --python .venv/bin/python "transformers==5.2.0"
 
+# Put the venv at the front of PATH so `python` resolves to the venv python
+ENV PATH="/workspace/.venv/bin:$PATH"
+
 # Copy training script and sample data
 COPY train.py ./
 COPY data/ ./data/
